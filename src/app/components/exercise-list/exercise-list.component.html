@@ -1,0 +1,203 @@
+<div class="app-shell">
+
+  <!-- ── HEADER ────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="brand-icon">🏋️</span>
+      <div>
+        <h1 class="brand-title">WORKOUT</h1>
+        <span class="brand-sub">TRACKER</span>
+      </div>
+    </div>
+    <button class="btn-add-main" (click)="showForm = true">
+      <span class="btn-add-icon">+</span>
+      <span>Ajouter</span>
+    </button>
+  </header>
+
+  <!-- ── STATS BAR ──────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="exercises$ | async as exercises">
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-value">{{ getStats(exercises).total }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-pill stat-pill--success">
+        <span class="stat-value">{{ getStats(exercises).termines }}</span>
+        <span class="stat-label">Terminés</span>
+      </div>
+      <div class="stat-pill stat-pill--gold">
+        <span class="stat-value">{{ getStats(exercises).favoris }}</span>
+        <span class="stat-label">Favoris</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value">
+          {{ exercises.length ? ((getStats(exercises).termines / exercises.length) * 100 | number:'1.0-0') : 0 }}%
+        </span>
+        <span class="stat-label">Progression</span>
+      </div>
+    </div>
+
+    <!-- ── FILTERS ─────────────────────────────────────────────────────── -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label class="filter-label">Jour :</label>
+        <div class="filter-chips">
+          <button
+            class="chip"
+            [class.active]="filterJour === 'Tous'"
+            (click)="filterJour = 'Tous'"
+          >Tous</button>
+          <button
+            *ngFor="let j of jours"
+            class="chip"
+            [class.active]="filterJour === j"
+            (click)="filterJour = j"
+          >{{ j }}</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Statut :</label>
+        <div class="filter-chips">
+          <button class="chip" [class.active]="filterTermine === 'Tous'" (click)="filterTermine = 'Tous'">Tous</button>
+          <button class="chip" [class.active]="filterTermine === 'Terminé'" (click)="filterTermine = 'Terminé'">✅ Terminé</button>
+          <button class="chip" [class.active]="filterTermine === 'En cours'" (click)="filterTermine = 'En cours'">⏳ En cours</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXERCISE LIST ───────────────────────────────────────────────── -->
+    <div class="exercises-container">
+
+      <!-- Empty state -->
+      <div class="empty-state" *ngIf="filterExercises(exercises).length === 0">
+        <span class="empty-icon">💪</span>
+        <p class="empty-text">Aucun exercice trouvé.</p>
+        <p class="empty-sub">Ajoutez votre premier exercice pour commencer !</p>
+      </div>
+
+      <!-- Cards -->
+      <div
+        *ngFor="let ex of filterExercises(exercises); trackBy: trackById"
+        class="exercise-card"
+        [class.card--done]="ex.termine"
+        [class.card--fav]="ex.favori"
+        [class.card--editing]="editingId === ex.id"
+      >
+
+        <!-- VIEW MODE -->
+        <ng-container *ngIf="editingId !== ex.id">
+          <div class="card-header">
+            <div class="card-title-row">
+              <span class="card-day-badge">{{ ex.jour }}</span>
+              <h3 class="card-name">{{ ex.nom }}</h3>
+            </div>
+            <div class="card-badges">
+              <span class="badge badge--done" *ngIf="ex.termine">✅ Terminé</span>
+              <span class="badge badge--fav" *ngIf="ex.favori">⭐ Favori</span>
+            </div>
+          </div>
+
+          <div class="card-stats">
+            <div class="stat-box">
+              <span class="stat-box-val">{{ ex.series }}</span>
+              <span class="stat-box-label">Séries</span>
+            </div>
+            <div class="stat-divider">×</div>
+            <div class="stat-box">
+              <span class="stat-box-val">{{ ex.repetitions }}</span>
+              <span class="stat-box-label">Reps</span>
+            </div>
+            <div class="stat-divider">@</div>
+            <div class="stat-box">
+              <span class="stat-box-val">{{ ex.poids }}</span>
+              <span class="stat-box-label">kg</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              class="action-btn"
+              [class.active-done]="ex.termine"
+              (click)="toggleTermine(ex)"
+              [title]="ex.termine ? 'Marquer en cours' : 'Marquer terminé'"
+            >
+              {{ ex.termine ? '↩ En cours' : '✓ Terminé' }}
+            </button>
+            <button
+              class="action-btn"
+              [class.active-fav]="ex.favori"
+              (click)="toggleFavori(ex)"
+              title="Favori"
+            >
+              {{ ex.favori ? '★ Retirer' : '☆ Favori' }}
+            </button>
+            <button class="action-btn action-btn--edit" (click)="startEdit(ex)" title="Modifier">
+              ✎ Modifier
+            </button>
+            <button class="action-btn action-btn--delete" (click)="confirmDelete(ex)" title="Supprimer">
+              🗑
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- EDIT MODE -->
+        <ng-container *ngIf="editingId === ex.id">
+          <div class="edit-header">
+            <span class="edit-label">✎ Mode édition</span>
+          </div>
+          <div class="edit-form">
+            <div class="edit-field">
+              <label class="edit-field-label">Nom</label>
+              <input type="text" class="edit-input" [(ngModel)]="editData['nom']" />
+            </div>
+            <div class="edit-row">
+              <div class="edit-field">
+                <label class="edit-field-label">Jour</label>
+                <select class="edit-input edit-select" [(ngModel)]="editData['jour']">
+                  <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="edit-row">
+              <div class="edit-field">
+                <label class="edit-field-label">Séries</label>
+                <input type="number" class="edit-input" [(ngModel)]="editData['series']" min="1" />
+              </div>
+              <div class="edit-field">
+                <label class="edit-field-label">Reps</label>
+                <input type="number" class="edit-input" [(ngModel)]="editData['repetitions']" min="1" />
+              </div>
+              <div class="edit-field">
+                <label class="edit-field-label">Poids (kg)</label>
+                <input type="number" class="edit-input" [(ngModel)]="editData['poids']" min="0" step="0.5" />
+              </div>
+            </div>
+          </div>
+          <div class="card-actions edit-actions">
+            <button class="action-btn action-btn--save" (click)="saveEdit()">💾 Sauvegarder</button>
+            <button class="action-btn action-btn--cancel" (click)="cancelEdit()">✕ Annuler</button>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+  </ng-container>
+
+</div>
+
+<!-- ── MODAL FORM ─────────────────────────────────────────────────────── -->
+<app-exercise-form
+  *ngIf="showForm"
+  (formClosed)="showForm = false"
+></app-exercise-form>
+
+<!-- ── CONFIRM DIALOG ─────────────────────────────────────────────────── -->
+<app-confirm-dialog
+  *ngIf="exerciseToDelete"
+  [title]="'Supprimer ' + exerciseToDelete.nom + ' ?'"
+  message="Cette action est irréversible. L'exercice sera définitivement supprimé."
+  confirmLabel="Supprimer"
+  (confirmed)="onDeleteConfirmed()"
+  (cancelled)="exerciseToDelete = null"
+></app-confirm-dialog>

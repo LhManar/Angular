@@ -1,0 +1,456 @@
+/* ── CSS Variables ────────────────────────────────────────────────────── */
+:host {
+  --bg: #0e0e10;
+  --surface: #18181c;
+  --surface-raised: #222228;
+  --border: rgba(255,255,255,0.08);
+  --text-primary: #f0f0f3;
+  --text-muted: #7a7a8c;
+  --accent: #ff6b35;
+  --accent-hover: #e85a25;
+  --success: #2ecc71;
+  --gold: #f1c40f;
+  display: block;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Barlow', 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+}
+
+/* ── App Shell ───────────────────────────────────────────────────────── */
+.app-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 0 1.5rem;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 2rem;
+}
+
+.brand-title {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: block;
+  margin-top: -2px;
+}
+
+.btn-add-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-add-main:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.35);
+}
+
+.btn-add-icon {
+  font-size: 1.2rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ── Stats Bar ───────────────────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 80px;
+  flex: 1;
+}
+
+.stat-pill--success { border-color: rgba(46, 204, 113, 0.25); }
+.stat-pill--gold { border-color: rgba(241, 196, 15, 0.25); }
+
+.stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-pill--success .stat-value { color: var(--success); }
+.stat-pill--gold .stat-value { color: var(--gold); }
+
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── Filters ─────────────────────────────────────────────────────────── */
+.filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 40px;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+.exercises-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  transition: border-color 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.3s ease;
+}
+
+.exercise-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.exercise-card:hover {
+  border-color: rgba(255,107,53,0.2);
+  transform: translateX(2px);
+}
+
+.exercise-card:hover::before { opacity: 1; }
+
+.card--done { opacity: 0.7; }
+.card--done::before { background: var(--success); opacity: 0.8; }
+
+.card--fav::before { background: var(--gold); opacity: 0.8; }
+
+.card--editing {
+  border-color: rgba(255, 107, 53, 0.4);
+  background: rgba(255, 107, 53, 0.03);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.card-day-badge {
+  background: rgba(255, 107, 53, 0.12);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.card-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+}
+
+.badge--done { background: rgba(46,204,113,0.12); color: var(--success); }
+.badge--fav  { background: rgba(241,196,15,0.12);  color: var(--gold); }
+
+/* ── Card stats ───────────────────────────────────────────────────────── */
+.card-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface-raised);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+  min-width: 54px;
+}
+
+.stat-box-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-box-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-divider {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Card actions ─────────────────────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.action-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text-primary); }
+
+.action-btn.active-done {
+  border-color: rgba(46,204,113,0.4);
+  color: var(--success);
+}
+
+.action-btn.active-fav {
+  border-color: rgba(241,196,15,0.4);
+  color: var(--gold);
+}
+
+.action-btn--edit { color: #3498db; border-color: rgba(52,152,219,0.25); }
+.action-btn--edit:hover { border-color: rgba(52,152,219,0.6); }
+
+.action-btn--delete { color: #e74c3c; border-color: rgba(231,76,60,0.2); }
+.action-btn--delete:hover { border-color: rgba(231,76,60,0.5); background: rgba(231,76,60,0.06); }
+
+.action-btn--save { color: var(--success); border-color: rgba(46,204,113,0.3); }
+.action-btn--cancel { color: var(--text-muted); }
+
+/* ── Edit mode ─────────────────────────────────────────────────────── */
+.edit-header {
+  margin-bottom: 0.75rem;
+}
+
+.edit-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.edit-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.edit-field-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.edit-input {
+  background: var(--surface-raised);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.edit-input:focus { border-color: var(--accent); }
+
+.edit-select {
+  cursor: pointer;
+  appearance: none;
+}
+
+.edit-actions { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+
+/* ── Empty state ─────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.empty-icon { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+.empty-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--text-primary); margin: 0 0 0.5rem; }
+.empty-sub { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+/* ── Animation ─────────────────────────────────────────────────────── */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .stats-bar { gap: 0.5rem; }
+  .stat-pill { padding: 0.6rem 0.75rem; }
+  .edit-row { flex-direction: column; }
+}

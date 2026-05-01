@@ -1,0 +1,130 @@
+<div class="form-overlay" (click)="onCancel()">
+  <div class="form-panel" (click)="$event.stopPropagation()">
+
+    <div class="form-header">
+      <div class="form-title-group">
+        <span class="form-icon">⚡</span>
+        <h2 class="form-title">Nouvel Exercice</h2>
+      </div>
+      <button class="btn-close" (click)="onCancel()" aria-label="Fermer">✕</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Nom -->
+      <div class="field-group">
+        <label for="nom" class="field-label">
+          Nom de l'exercice <span class="required">*</span>
+        </label>
+        <input
+          id="nom"
+          type="text"
+          formControlName="nom"
+          class="field-input"
+          [class.invalid]="nom.invalid && nom.touched"
+          placeholder="Ex: Développé couché, Squat..."
+          autocomplete="off"
+        />
+        <span class="field-error" *ngIf="nom.invalid && nom.touched">
+          <ng-container *ngIf="nom.errors?.['required']">Le nom est obligatoire.</ng-container>
+          <ng-container *ngIf="nom.errors?.['minlength']">Minimum 2 caractères.</ng-container>
+        </span>
+      </div>
+
+      <!-- Jour -->
+      <div class="field-group">
+        <label for="jour" class="field-label">
+          Jour de la semaine <span class="required">*</span>
+        </label>
+        <select id="jour" formControlName="jour" class="field-input field-select">
+          <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+        </select>
+      </div>
+
+      <!-- Séries + Répétitions -->
+      <div class="field-row">
+        <div class="field-group">
+          <label for="series" class="field-label">
+            Séries <span class="required">*</span>
+          </label>
+          <div class="number-input-wrapper">
+            <input
+              id="series"
+              type="number"
+              formControlName="series"
+              class="field-input field-number"
+              [class.invalid]="series.invalid && series.touched"
+              min="1" max="20"
+            />
+            <span class="number-unit">x</span>
+          </div>
+          <span class="field-error" *ngIf="series.invalid && series.touched">
+            Entre 1 et 20 séries.
+          </span>
+        </div>
+
+        <div class="field-group">
+          <label for="repetitions" class="field-label">
+            Répétitions <span class="required">*</span>
+          </label>
+          <div class="number-input-wrapper">
+            <input
+              id="repetitions"
+              type="number"
+              formControlName="repetitions"
+              class="field-input field-number"
+              [class.invalid]="repetitions.invalid && repetitions.touched"
+              min="1" max="100"
+            />
+            <span class="number-unit">reps</span>
+          </div>
+          <span class="field-error" *ngIf="repetitions.invalid && repetitions.touched">
+            Entre 1 et 100 reps.
+          </span>
+        </div>
+      </div>
+
+      <!-- Poids -->
+      <div class="field-group">
+        <label for="poids" class="field-label">
+          Poids utilisé <span class="required">*</span>
+        </label>
+        <div class="number-input-wrapper">
+          <input
+            id="poids"
+            type="number"
+            formControlName="poids"
+            class="field-input field-number"
+            [class.invalid]="poids.invalid && poids.touched"
+            min="0" step="0.5"
+          />
+          <span class="number-unit">kg</span>
+        </div>
+        <span class="field-error" *ngIf="poids.invalid && poids.touched">
+          Le poids ne peut pas être négatif.
+        </span>
+      </div>
+
+      <!-- Error message -->
+      <div class="form-error-banner" *ngIf="errorMessage">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" (click)="onCancel()">
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">Ajouter l'exercice</span>
+          <span *ngIf="isSubmitting" class="loading-dots">Ajout en cours</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
